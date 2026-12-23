@@ -1,0 +1,88 @@
+/* A hand-operated ballpark scoreboard: painted green boards, cream numerals, yellow trim. */
+:root {
+  --board: #143c2e; --slot: #0c2a20; --line: #2d5f4b; --cream: #f4ead0; --dim: #a9c0ae; --yellow: #f0c43c; --red: #e4604e;
+  --num: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --text: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #1a3329; color: var(--cream); font: 500 16px/1.35 var(--text); }
+#park { position: fixed; inset: 0; }
+#view { width: 100%; height: 100%; display: block; }
+button, select, input { font: inherit; color: inherit; }
+button, .plate {
+  background: var(--board); border: 2px solid var(--line); border-radius: 4px; padding: .55rem .95rem; cursor: pointer;
+}
+button:hover:not(:disabled), .plate:hover { border-color: var(--yellow); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.primary { background: var(--yellow); border-color: var(--yellow); color: #1c2a1f; font-weight: 700; }
+small { color: var(--dim); font-size: .82rem; }
+
+header { position: fixed; inset: 1rem 1rem auto; display: flex; align-items: stretch; gap: .75rem; justify-content: space-between; pointer-events: none; }
+header > * { pointer-events: auto; }
+.plate { display: grid; text-align: left; align-content: center; }
+.plate strong { font: 400 clamp(1.5rem, 2.4vw, 2.6rem)/1 var(--num); }
+nav { display: flex; gap: .5rem; align-items: stretch; }
+.field select { background: none; border: 0; padding: 0; font-weight: 700; }
+.field option { color: #111; }
+#status { align-self: center; background: var(--slot); border-radius: 4px; padding: .5rem 1rem; font-weight: 600; font-size: clamp(1rem, 1.5vw, 1.5rem); }
+#status:empty { display: none; }
+#status.ready { background: var(--yellow); color: #1c2a1f; }
+#status.bad { background: var(--red); color: #fff; }
+
+#call {
+  position: fixed; inset: 21% 0 auto; text-align: center; font: 400 clamp(3.5rem, 11vw, 11rem)/.9 var(--num);
+  text-shadow: 0 .04em 0 var(--slot), 0 0 .5em rgba(8, 30, 22, .55); opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+#call.on { opacity: 1; }
+#call.homer { color: var(--yellow); }
+
+#board {
+  position: fixed; inset: auto 1rem 1rem; display: grid; grid-template-columns: 1fr 1fr 1.25fr auto auto; gap: .6rem;
+  background: var(--board); border: 3px solid var(--line); border-radius: 6px; padding: .7rem;
+}
+.tile { background: var(--slot); border-radius: 3px; padding: .5rem .9rem .6rem; display: grid; align-content: space-between; min-width: 0; }
+.tile h2 { font: 600 clamp(.85rem, 1.15vw, 1.25rem)/1.2 var(--text); color: var(--dim); }
+.tile output { font: 400 clamp(3rem, 6.6vw, 8rem)/.86 var(--num); font-variant-numeric: tabular-nums; padding-top: .08em; }
+.tile.wide output { color: var(--yellow); }
+.spray { background: var(--slot); border-radius: 3px; display: grid; place-items: center; }
+.spray canvas { height: clamp(110px, 11.5vw, 200px); width: auto; }
+.actions { display: grid; gap: .45rem; align-content: center; width: 11rem; }
+
+dialog { margin: auto; background: var(--board); color: var(--cream); border: 3px solid var(--line); border-radius: 6px; padding: 1.5rem; width: min(46rem, 94vw); max-height: 90vh; overflow: auto; }
+dialog::backdrop { background: rgba(6, 24, 17, .6); }
+dialog h1 { font: 400 2.4rem/1 var(--num); margin-bottom: 1rem; }
+dialog form { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; margin: 1rem 0; }
+dialog label { display: grid; gap: .25rem; color: var(--dim); font-size: .92rem; }
+dialog input, dialog select { background: var(--slot); border: 2px solid var(--line); border-radius: 4px; padding: .5rem .7rem; color: var(--cream); }
+.fine { color: var(--dim); font-size: .9rem; margin-bottom: 1rem; }
+#hitter-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .5rem; }
+#hitter-list button { width: 100%; text-align: left; display: grid; }
+#hitter-list button.on { border-color: var(--yellow); }
+#bests { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: 1rem; }
+#bests div { background: var(--slot); padding: .6rem .8rem; border-radius: 3px; }
+#bests dt { color: var(--dim); font-size: .85rem; }
+#bests dd { margin: 0; font: 400 2.2rem/1 var(--num); }
+.scroll { max-height: 42vh; overflow: auto; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--dim); font-weight: 600; position: sticky; top: 0; background: var(--board); }
+th, td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+
+.step { background: var(--slot); border-radius: 4px; padding: 1rem; margin-bottom: .7rem; display: grid; gap: .6rem; }
+.step h3 { font-size: 1.05rem; }
+.step.done h3::after { content: " \2713"; color: var(--yellow); }
+#setup-body { display: grid; gap: .8rem; margin-bottom: 1.2rem; }
+#setup-body .step { margin: 0; }
+#setup-body > :empty { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.previews { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: .6rem; }
+.previews img { width: 100%; display: block; border-radius: 3px; cursor: crosshair; background: #000; aspect-ratio: 16/9; }
+
+@media (max-width: 900px) {
+  #board { grid-template-columns: 1fr 1fr; }
+  .tile.wide { grid-column: span 2; }
+  .spray { display: none; }
+  .actions { grid-column: span 2; width: auto; grid-template-columns: 1fr 1fr; }
+  header { flex-wrap: wrap; }
+  #bests { grid-template-columns: 1fr 1fr; }
+}

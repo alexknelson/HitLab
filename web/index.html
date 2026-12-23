@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HitLab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="park"><canvas id="view"></canvas></main>
+
+<header>
+  <button id="hitter" class="plate"><small>Now batting</small><strong id="hitter-name">Choose a hitter</strong></button>
+  <p id="status" role="status"></p>
+  <nav>
+    <label class="plate field"><small>Field</small><select id="field"></select></label>
+    <button id="history-open">History</button>
+    <button id="setup-open">Cameras</button>
+  </nav>
+</header>
+
+<p id="call" aria-live="polite"></p>
+
+<section id="board" aria-label="Last hit">
+  <div class="tile"><h2>Exit velocity</h2><output id="exit">--</output><small>mph</small></div>
+  <div class="tile"><h2>Launch angle</h2><output id="launch">--</output><small>degrees</small></div>
+  <div class="tile wide"><h2>Distance</h2><output id="distance">---</output><small id="distance-note">feet, estimated</small></div>
+  <div class="spray"><canvas id="spray" width="430" height="300" role="img" aria-label="Spray chart of this session"></canvas></div>
+  <div class="actions">
+    <button id="demo" class="primary">Demo swing</button>
+    <button id="replay" disabled>Replay</button>
+    <button id="big" disabled>Show on a big league field</button>
+  </div>
+</section>
+
+<dialog id="hitters">
+  <h1>Who's hitting?</h1>
+  <ul id="hitter-list"></ul>
+  <form id="hitter-form">
+    <label>Nickname <input name="name" maxlength="24" required autocomplete="off"></label>
+    <label>Age group <select name="age"></select></label>
+    <button class="primary">Add hitter</button>
+  </form>
+  <p class="fine">Names and hits stay on this computer.</p>
+  <button class="close">Close</button>
+</dialog>
+
+<dialog id="history">
+  <h1 id="history-title">History</h1>
+  <dl id="bests"></dl>
+  <div class="scroll"><table><thead><tr><th>When</th><th>Exit</th><th>Launch</th><th>Distance</th><th>Result</th></tr></thead><tbody id="hits"></tbody></table></div>
+  <button class="close">Close</button>
+</dialog>
+
+<dialog id="fields">
+  <h1>Edit field</h1>
+  <form id="field-form">
+    <label>Bases, ft <input name="base" type="number" min="30" max="120" required></label>
+    <label>Fence down the lines, ft <input name="line" type="number" min="80" max="450" required></label>
+    <label>Fence in center, ft <input name="center" type="number" min="80" max="500" required></label>
+    <label>Fence height, ft <input name="wall" type="number" min="2" max="40" required></label>
+    <button class="primary">Save field</button>
+    <button type="button" id="field-reset">Reset to standard</button>
+  </form>
+  <button class="close">Close</button>
+</dialog>
+
+<dialog id="setup">
+  <h1>Camera setup</h1>
+  <div id="setup-body"></div>
+  <button class="close">Close</button>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

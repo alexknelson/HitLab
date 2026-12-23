@@ -1,0 +1,21 @@
+# HitLab
+
+A Mac hitting simulator: one or two 100fps USB cameras watch a ball leave a tee, and the hit plays out on a 3D ballpark sized for the hitter's age.
+
+Setup guide: [docs/SETUP.md](docs/SETUP.md)
+
+## Build
+
+Needs the Xcode command line tools and `brew install opencv`. The app links to Homebrew's OpenCV, so it runs only on Macs that have it.
+
+    scripts/make-app.sh          # builds build/HitLab.app and build/hitlab-cli
+    build/hitlab-cli selftest    # accuracy on 1,000 rendered hits per setup
+    node scripts/check-flight.mjs
+
+## Layout
+
+- `Sources/BallTracker`: C++ detection, 3D fit, flight, calibration, rendered tests
+- `Sources/UVC`: manual exposure over USB
+- `Sources/Capture`: cameras, clips, printable targets
+- `Sources/HitLabApp`: the Mac app and SQLite history
+- `web`: the field and all screens; open through any local web server for demo swings

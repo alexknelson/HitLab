@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "web/index.html"
+        ],
+        "createdAt": "2026-12-23T02:55:57.758Z",
+        "reason": "Claude decided: secondary text is a light green tint (#a9c0ae) of the board green, not neutral gray; contrast measured above 4.5:1 on both backgrounds"
+      }
+    ]
+  }
+}

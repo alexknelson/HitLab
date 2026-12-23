@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="100 100 824 824">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a44"/><stop offset="1" stop-color="#0c2a20"/></linearGradient>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="220" y1="850" x2="470" y2="560"><stop offset="0" stop-color="#f0c43c" stop-opacity="0.3"/><stop offset="1" stop-color="#f0c43c"/></linearGradient>
+    <radialGradient id="ball" gradientUnits="userSpaceOnUse" cx="560" cy="320" r="330"><stop offset="0" stop-color="#ffffff"/><stop offset="0.65" stop-color="#f6eeda"/><stop offset="1" stop-color="#d3c5a2"/></radialGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824"/></clipPath>
+    <clipPath id="round"><circle cx="622" cy="402" r="218"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" fill="url(#sky)"/>
+  <g clip-path="url(#tile)">
+    <path d="M100 760 Q512 600 924 760 V924 H100 Z" fill="#4c8a3c"/>
+    <path d="M100 760 Q512 600 924 760" fill="none" stroke="#f0c43c" stroke-width="12"/>
+    <path d="M250 924 L512 742 L774 924 Z" fill="#b57b48"/>
+    <path d="M196 850 C250 700 350 560 470 450 L600 590 C470 640 330 730 236 880 Z" fill="url(#trail)"/>
+  </g>
+  <circle cx="622" cy="402" r="218" fill="url(#ball)"/>
+  <g clip-path="url(#round)" fill="none" stroke="#d0402f" stroke-linecap="round">
+    <path stroke-width="11" d="M557.2 133.6 L561.8 142.8 L565.9 152.2 L569.6 161.7 L572.7 171.5 L575.4 181.4 L577.6 191.4 L579.3 201.5 L580.4 211.7 L581.1 221.9 L581.2 232.2 L580.9 242.4 L580.0 252.6 L578.6 262.8 L576.7 272.8 L574.3 282.8 L571.4 292.6 L568.1 302.3 L564.2 311.8 L559.9 321.1 L555.1 330.2 L549.8 339.0 L544.2 347.5 L538.1 355.8 L531.6 363.7 L524.7 371.3 L517.5 378.5 L509.9 385.4 L501.9 391.9 L493.7 398.0 L485.1 403.6 L476.3 408.8 L467.3 413.6 L458.0 417.9 L448.5 421.8 L438.8 425.2 L428.9 428.0 L419.0 430.4 L408.9 432.3 L398.7 433.7 L388.5 434.6 L378.3 434.9 L368.0 434.8 L357.8 434.1 L347.6 432.9"/>
+    <path stroke-width="13" d="M612.9 196.8 L576.6 186.4 L545.6 206.2"/>
+    <path stroke-width="13" d="M615.2 236.1 L581.0 219.9 L547.2 234.3"/>
+    <path stroke-width="13" d="M610.9 275.3 L579.9 253.6 L544.1 262.4"/>
+    <path stroke-width="13" d="M600.3 313.2 L573.2 286.8 L536.5 289.5"/>
+    <path stroke-width="13" d="M583.6 348.9 L561.2 318.3 L524.6 315.0"/>
+    <path stroke-width="13" d="M561.2 381.3 L544.2 347.5 L508.6 338.2"/>
+    <path stroke-width="13" d="M533.8 409.6 L522.6 373.5 L489.0 358.5"/>
+    <path stroke-width="13" d="M502.2 433.1 L497.0 395.6 L466.4 375.3"/>
+    <path stroke-width="13" d="M467.1 451.0 L468.2 413.2 L441.3 388.1"/>
+    <path stroke-width="13" d="M429.6 462.9 L436.8 425.8 L414.4 396.6"/>
+    <path stroke-width="13" d="M390.6 468.5 L403.8 433.1 L386.5 400.6"/>
+    <path stroke-width="11" d="M686.8 670.4 L682.2 661.2 L678.1 651.8 L674.4 642.3 L671.3 632.5 L668.6 622.6 L666.4 612.6 L664.7 602.5 L663.6 592.3 L662.9 582.1 L662.8 571.8 L663.1 561.6 L664.0 551.4 L665.4 541.2 L667.3 531.2 L669.7 521.2 L672.6 511.4 L675.9 501.7 L679.8 492.2 L684.1 482.9 L688.9 473.8 L694.2 465.0 L699.8 456.5 L705.9 448.2 L712.4 440.3 L719.3 432.7 L726.5 425.5 L734.1 418.6 L742.1 412.1 L750.3 406.0 L758.9 400.4 L767.7 395.2 L776.7 390.4 L786.0 386.1 L795.5 382.2 L805.2 378.8 L815.1 376.0 L825.0 373.6 L835.1 371.7 L845.3 370.3 L855.5 369.4 L865.7 369.1 L876.0 369.2 L886.2 369.9 L896.4 371.1"/>
+    <path stroke-width="13" d="M631.1 607.2 L667.4 617.6 L698.4 597.8"/>
+    <path stroke-width="13" d="M628.8 567.9 L663.0 584.1 L696.8 569.7"/>
+    <path stroke-width="13" d="M633.1 528.7 L664.1 550.4 L699.9 541.6"/>
+    <path stroke-width="13" d="M643.7 490.8 L670.8 517.2 L707.5 514.5"/>
+    <path stroke-width="13" d="M660.4 455.1 L682.8 485.7 L719.4 489.0"/>
+    <path stroke-width="13" d="M682.8 422.7 L699.8 456.5 L735.4 465.8"/>
+    <path stroke-width="13" d="M710.2 394.4 L721.4 430.5 L755.0 445.5"/>
+    <path stroke-width="13" d="M741.8 370.9 L747.0 408.4 L777.6 428.7"/>
+    <path stroke-width="13" d="M776.9 353.0 L775.8 390.8 L802.7 415.9"/>
+    <path stroke-width="13" d="M814.4 341.1 L807.2 378.2 L829.6 407.4"/>
+    <path stroke-width="13" d="M853.4 335.5 L840.2 370.9 L857.5 403.4"/>
+  </g>
+</svg>

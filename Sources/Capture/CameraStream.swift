@@ -93,6 +93,19 @@ public final class CameraStream: NSObject, AVCaptureVideoDataOutputSampleBufferD
                               detail: "Exposure is \(ms) ms (camera allows \(Double(r.minimum) / 10) to \(Double(r.maximum) / 10) ms).")
     }
 
+    /// percent of the camera's gain range; -1 restores its default.
+    public func setGain(_ percent: Int) -> ExposureResult {
+        guard let id = usbLocation else {
+            return ExposureResult(ok: false, detail: "This camera has no USB address, so its gain cannot be set.")
+        }
+        let r = uvc_set_gain(id, Int32(percent))
+        if r.found == 0 { return ExposureResult(ok: false, detail: "This camera has no standard USB gain control.") }
+        if r.kern_return != 0 {
+            return ExposureResult(ok: false, detail: String(format: "The camera refused the gain command (0x%08x).", UInt32(bitPattern: r.kern_return)))
+        }
+        return ExposureResult(ok: r.applied == r.requested, detail: "Gain is \(r.applied) (camera allows \(r.minimum) to \(r.maximum)).")
+    }
+
     public func setAutoExposure() { if let id = usbLocation { _ = uvc_set_auto_exposure(id) } }
 
     /// USB cameras have a unique ID of 0x<location><vendor><product>.

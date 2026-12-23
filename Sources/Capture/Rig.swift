@@ -74,6 +74,11 @@ public final class Rig {
         return notes.joined(separator: " ")
     }
 
+    public func setGain(_ percent: Int) throws -> String {
+        guard !slots.isEmpty else { throw Problem("Turn on a camera first.") }
+        return slots.enumerated().map { i, slot in "Camera \(i + 1): \(slot.stream.setGain(percent).detail)" }.joined(separator: " ")
+    }
+
     // MARK: calibration
 
     public func captureLens(_ index: Int) throws -> String {
@@ -182,9 +187,11 @@ public final class Rig {
         var hit = HLHit()
         let event = hl_engine_push(engine, Int32(index), f.pixels, Int32(f.stride), f.time, &hit)
         if event != HL_NOTHING {
-            saveClip()
+            let line = SwingLog.describe(event, hit, cameras: slots.count)
+            let clip = saveClip()
+            SwingLog.append(clip.map { "\(line) | clip \($0)" } ?? line)
             if event == HL_HIT { DispatchQueue.main.async { self.onHit?(hit) } }
-            else {
+            else if event == HL_MISSED {                    // ignored swings stay quiet on screen
                 let reason = withUnsafeBytes(of: hit.reason) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
                 DispatchQueue.main.async { self.onMissed?(reason) }
             }
@@ -200,20 +207,23 @@ public final class Rig {
         }
     }
 
-    private func saveClip() {
-        guard saveClips, !buffer.isEmpty else { return }
+    /// Returns the clip's file name when one is being saved.
+    private func saveClip() -> String? {
+        guard saveClips, !buffer.isEmpty else { return nil }
         let height = slots.map { $0.teePosition[2] }.reduce(0, +) / Double(slots.count)
         let clip = Clip(cameras: slots.map(\.camera), tee: [0, 0, height], frames: buffer)
         buffer = []
+        let name = "\(Int(Date().timeIntervalSince1970 * 1000)).hlclip"
         DispatchQueue.global(qos: .utility).async {
             let clips = Rig.folder.appendingPathComponent("clips")
-            do { try clip.write(to: clips.appendingPathComponent("\(Int(Date().timeIntervalSince1970 * 1000)).hlclip")) }
+            do { try clip.write(to: clips.appendingPathComponent(name)) }
             catch { NSLog("HitLab could not save a clip: \(error.localizedDescription)") }
             // Keep the newest 20; each is 50 to 120 MB.
             let old = ((try? FileManager.default.contentsOfDirectory(atPath: clips.path)) ?? [])
                 .filter { $0.hasSuffix(".hlclip") }.sorted().dropLast(20)
             for name in old { try? FileManager.default.removeItem(at: clips.appendingPathComponent(name)) }
         }
+        return name
     }
 
     private func slot(_ i: Int) throws -> Slot {

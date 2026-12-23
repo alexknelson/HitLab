@@ -138,8 +138,10 @@ struct HLEngine {
     HLEvent finish(HLHit *hit) {
         std::vector<HLSighting> all;
         bool fast = false;
+        int seen[2] = {0, 0};
         for (size_t i = 0; i < cams.size(); i++) {
             auto path = track((int)i);
+            seen[i] = (int)path.size();
             for (size_t k = 1; k < path.size(); k++) {
                 double speed = std::hypot(path[k].u - path[k - 1].u, path[k].v - path[k - 1].v) /
                                (path[k].t - path[k - 1].t);
@@ -148,9 +150,21 @@ struct HLEngine {
             }
             all.insert(all.end(), path.begin(), path.end());
         }
-        if (!fast) return HL_NOTHING;
-        hl_fit(models.data(), (int)models.size(), tee, all.data(), (int)all.size(), hit);
-        return hit->quality == HL_REJECTED ? HL_MISSED : HL_HIT;
+        HLEvent event = HL_IGNORED;
+        if (fast) {
+            hl_fit(models.data(), (int)models.size(), tee, all.data(), (int)all.size(), hit);
+            event = hit->quality == HL_REJECTED ? HL_MISSED : HL_HIT;
+        } else {
+            *hit = HLHit{};
+            std::snprintf(hit->reason, sizeof hit->reason, "%s",
+                          all.empty() ? "the ball left the tee but was not seen flying"
+                                      : "nothing seen moving fast enough to be a hit");
+        }
+        for (size_t i = 0; i < cams.size(); i++) {
+            hit->seen[i] = seen[i];
+            hit->contrast[i] = cams[i].contrast;
+        }
+        return event;
     }
 
     void rearm() {

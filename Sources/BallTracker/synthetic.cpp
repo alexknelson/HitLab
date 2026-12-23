@@ -181,7 +181,7 @@ extern "C" void hl_selftest(const HLTestConfig *cfg, HLTestResult *out) {
     int ok = 0, bad = 0;
     for (auto &r : results) {
         if (r.event == HL_MISSED) out->missed++;
-        else if (r.event == HL_NOTHING) out->silent++;
+        else if (r.event == HL_NOTHING || r.event == HL_IGNORED) out->silent++;
         else {
             out->detected++;
             s.push_back(r.speed); l.push_back(r.launch); d.push_back(r.spray);

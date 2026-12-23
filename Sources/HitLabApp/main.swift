@@ -112,6 +112,7 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRepl
         case "cameras.state": return cameraState()
         case "camera.stop": rig.stop(id: body["id"] as? String ?? ""); return "Camera is off."
         case "camera.exposure": return try rig.setExposure(body["value"] as? Int ?? 10)
+        case "camera.gain": return try rig.setGain(body["value"] as? Int ?? 50)
         case "lens.capture": return try rig.captureLens(slot)
         case "lens.solve": return try rig.solveLens(slot)
         case "place": return try rig.place(spacing: (body["spacing"] as? NSNumber)?.doubleValue ?? 0)
@@ -165,6 +166,17 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithRepl
         do { try replay(url) } catch { NSAlert(error: error).runModal() }
     }
 
+    @objc func showSwingLog() {
+        guard FileManager.default.fileExists(atPath: SwingLog.url.path) else {
+            let alert = NSAlert()
+            alert.messageText = "No swings logged yet"
+            alert.informativeText = "HitLab adds a line each time the ball leaves the tee while the cameras are ready."
+            alert.runModal()
+            return
+        }
+        NSWorkspace.shared.open(SwingLog.url)
+    }
+
     private func replay(_ url: URL) throws {
         let (event, hit) = try Clip(contentsOf: url).replay()
         if event == HL_HIT { send(hit: hit) } else { js("hitlab.missed", "replayed clip") }
@@ -184,7 +196,8 @@ func submenu(_ title: String, _ items: [NSMenuItem]) {
     menu.addItem(holder)
 }
 submenu("HitLab", [NSMenuItem(title: "Quit HitLab", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")])
-submenu("File", [NSMenuItem(title: "Replay Clip...", action: #selector(App.openClip), keyEquivalent: "o")])
+submenu("File", [NSMenuItem(title: "Replay Clip...", action: #selector(App.openClip), keyEquivalent: "o"),
+                 NSMenuItem(title: "Show Swing Log", action: #selector(App.showSwingLog), keyEquivalent: "l")])
 submenu("Edit", [NSMenuItem(title: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x"),
                  NSMenuItem(title: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c"),
                  NSMenuItem(title: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")])

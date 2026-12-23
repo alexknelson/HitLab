@@ -43,9 +43,12 @@ function render() {
       el('div', { className: 'row' }, button('Check again', () => run(async () => '')))),
     pictures,
     step('2. Freeze the motion', cams.length > 0 && cams.every((c) => c.exposure_ok),
-      el('p', { textContent: 'Set a 1 ms exposure. The picture should turn dark: add light until the ball looks bright white.' }),
+      el('p', { textContent: 'Set a 1 ms exposure. The picture will turn dark: raise the gain, then add light until the ball looks bright white.' }),
       el('div', { className: 'row' }, ...[5, 10, 20].map((v) => button(`${v / 10} ms`,
-        () => run(() => native('camera.exposure', { value: v })), v === 10)))),
+        () => run(() => native('camera.exposure', { value: v })), v === 10))),
+      el('div', { className: 'row' }, el('span', { textContent: 'Gain' }),
+        ...[['Low', 0], ['Medium', 50], ['High', 100]].map(([name, v]) => button(name,
+          () => run(() => native('camera.gain', { value: v })))))),
     step('3. Calibrate the lens (once per camera)', every('lens'),
       el('p', { textContent: 'Hold the printed checkerboard in front of the camera. Capture 12 or more views: near, far, tilted, and in every corner.' }),
       el('div', { className: 'row' }, button('Print targets', () => run(() => native('print'))),
@@ -75,7 +78,7 @@ function render() {
       el('label', { className: 'row' }, el('input', {
         type: 'checkbox', checked: localStorage.getItem('hitlab.clips') === '1',
         onchange: (e) => { localStorage.setItem('hitlab.clips', e.target.checked ? '1' : '0'); native('clips', { on: e.target.checked }); },
-      }), 'Save camera clips of each hit on this Mac, for tuning (newest 20, up to 2 GB)')),
+      }), 'Save camera clips of each swing on this Mac, for tuning (newest 20, up to 2 GB)')),
   );
 }
 

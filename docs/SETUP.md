@@ -30,11 +30,23 @@ Print [HitLab-targets.pdf](HitLab-targets.pdf) (US Letter), or use **Cameras > P
 
 **Safety:** this spot is where foul balls go. Put side netting or a guard in front of the camera, and keep other kids out of that area.
 
+### Adding the second camera
+
+Put it on the opposite side of the ball's path from the first, at about the same height and distance, so both look down and inward at the hitting area. Aim for their views to cross at roughly 90 degrees. That is what makes left/right direction a measurement instead of an estimate.
+
+- **In a permanent room,** mount both high on opposite walls, near the ceiling. Fixed mounts are much less likely to get bumped than tripods.
+- **If you move your setup around,** use two light stands or tripods clamped high, one on each side.
+- **Both must see the ball on the tee.** Have your tallest hitter take their stance and check both pictures. HitLab will not say "Ready" if either view is blocked.
+- **Check the background of each.** A white ball over light carpet or white walls is hard to pick out. Dark turf or cloth under the first several feet of flight helps.
+- Plug the cameras into separate Mac ports, not a shared hub.
+
+Calibrate the second camera's lens once, then repeat the floor markers and ball so both cameras are placed together.
+
 ## 4. Calibrate
 
 Follow the steps in **Cameras**:
 
-1. Turn the camera on and set 1 ms. Add light until the ball is bright white.
+1. Turn the camera on and set 1 ms. If the picture is dark, raise the gain, then add light until the ball is bright white. More gain also adds grain, so use light first if you can.
 2. Lens: hold up the checkerboard for 12 or more views. Needed once per camera, as long as you use the same USB port.
 3. Floor markers: **T** where the tee goes, **F** about 40 inches toward center field, arrows both pointing to center field, on level ground. Type in the measured distance between centers.
 4. Put the tee exactly where T was, add a ball, and click the ball in the picture.
@@ -51,4 +63,5 @@ At each new setup, repeat floor markers and ball. If a tripod gets bumped, do th
 ## Check accuracy
 
 - Borrow a radar gun and compare 30 or more hits.
-- Turn on "Save camera clips" to keep the raw frames of each hit. Then `build/hitlab-cli replay <clip>` measures them again after any change. Clips can show the hitter; they stay in `~/Library/Application Support/HitLab/clips`.
+- **File > Show Swing Log** lists every time the ball left the tee and whether it counted, with the reason if not. A swing made before HitLab said "Ready" is not listed.
+- Turn on "Save camera clips" to keep the raw frames of each swing, counted or not. Then `build/hitlab-cli replay <clip>` measures them again after any change. Clips can show the hitter; they stay in `~/Library/Application Support/HitLab/clips`.

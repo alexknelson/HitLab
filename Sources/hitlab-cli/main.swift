@@ -80,6 +80,13 @@ func probe(seconds: Double) {
         let fast = fps >= 95, exposed = long.ok && short.ok && run.level < bright * 0.6
         print("  \(fast ? "PASS" : "FAIL") frame rate (needs 95)")
         print("  \(exposed ? "PASS" : "FAIL") 1 ms exposure takes effect")
+        let gain = stream.setGain(100)
+        print("  gain: \(gain.detail)")
+        if gain.ok {
+            _ = measure(1)
+            print(String(format: "  brightness: %.0f at 1 ms with the highest gain", measure(2).level))
+            _ = stream.setGain(-1)
+        }
         print("  Now check by eye, in the app, that a ball is clearly visible under your lights.")
         allPassed = allPassed && fast && exposed
         stream.setAutoExposure()
@@ -102,13 +109,9 @@ case "replay":
     guard args.count > 1 else { fail("usage: hitlab-cli replay clip.hlclip ...") }
     for path in args.dropFirst() {
         do {
-            let (event, hit) = try Clip(contentsOf: URL(fileURLWithPath: path)).replay()
-            let name = URL(fileURLWithPath: path).lastPathComponent
-            let reason = withUnsafeBytes(of: hit.reason) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-            if event == HL_HIT {
-                print(String(format: "%@: %.1f mph, launch %.1f, spray %.1f, carry %.0f ft, %d sightings, %.2f px", name,
-                             hit.exit_mph, hit.launch_deg, hit.spray_deg, hit.carry_ft, hit.used, hit.rms_px))
-            } else { print("\(name): \(event == HL_MISSED ? "missed, \(reason)" : "no hit")") }
+            let clip = try Clip(contentsOf: URL(fileURLWithPath: path))
+            let (event, hit) = clip.replay()
+            print("\(URL(fileURLWithPath: path).lastPathComponent): \(SwingLog.describe(event, hit, cameras: clip.cameras.count))")
         } catch { fail("\(path): \(error.localizedDescription)") }
     }
 case "flight":

@@ -37,18 +37,21 @@ typedef struct {
     int used;               // sightings used in the fit
     int direction_measured; // 0 when only one camera saw the ball
     int quality;            // HLQuality
-    char reason[96];        // why it was rejected
+    char reason[96];        // why it was rejected or ignored
+    int seen[2];            // frames each camera saw the ball in flight
+    double contrast[2];     // ball brightness above its surroundings on the tee
 } HLHit;
 
 typedef enum { HL_WAITING = 0, HL_ARMED = 1, HL_TRACKING = 2 } HLState;
-typedef enum { HL_NOTHING = 0, HL_HIT = 1, HL_MISSED = 2 } HLEvent;
+typedef enum { HL_NOTHING = 0, HL_HIT = 1, HL_MISSED = 2, HL_IGNORED = 3 } HLEvent;
 
 typedef struct HLEngine HLEngine;
 
 /// cameras: 1 or 2. tee: position of the ball resting on the tee.
 HLEngine *hl_engine_create(const HLCamera *cameras, int count, const double tee[3]);
 void hl_engine_destroy(HLEngine *engine);
-/// Feed one 8-bit grayscale frame. Returns HL_HIT or HL_MISSED when `hit` was filled.
+/// Feed one 8-bit grayscale frame. Anything but HL_NOTHING fills `hit`: a hit, a swing
+/// that could not be measured, or a ball that left the tee without being hit.
 HLEvent hl_engine_push(HLEngine *engine, int cam, const uint8_t *gray, int stride, double t, HLHit *hit);
 HLState hl_engine_state(const HLEngine *engine);
 

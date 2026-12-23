@@ -12,7 +12,6 @@ Printable calibration targets: [HitLab-targets.pdf](docs/HitLab-targets.pdf)
 
 Start with one and run `build/hitlab-cli probe` before buying a second. HitLab has not yet been tested with a real camera.
 
-*As an Amazon Associate I earn from qualifying purchases.*
 
 ## Build
 

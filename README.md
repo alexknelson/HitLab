@@ -4,6 +4,14 @@ A Mac hitting simulator: one or two 100fps USB cameras watch a ball leave a tee,
 
 Setup guide: [docs/SETUP.md](docs/SETUP.md)
 
+## Camera
+
+[Arducam 100fps mono global shutter USB camera (OV9281, 720p)](https://link.amazon/B08vEdvhC)
+
+Start with one and run `build/hitlab-cli probe` before buying a second. HitLab has not yet been tested with a real camera.
+
+*As an Amazon Associate I earn from qualifying purchases.*
+
 ## Build
 
 Needs the Xcode command line tools and `brew install opencv`. The app links to Homebrew's OpenCV, so it runs only on Macs that have it.

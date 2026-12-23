@@ -4,6 +4,8 @@ A Mac hitting simulator: one or two 100fps USB cameras watch a ball leave a tee,
 
 Setup guide: [docs/SETUP.md](docs/SETUP.md)
 
+Printable calibration targets: [HitLab-targets.pdf](docs/HitLab-targets.pdf)
+
 ## Camera
 
 [Arducam 100fps mono global shutter USB camera (OV9281, 720p)](https://link.amazon/B08vEdvhC)

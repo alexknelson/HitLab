@@ -51,10 +51,10 @@ public enum Targets {
             let rect = CGRect(x: (612 - side) / 2, y: (792 - side) / 2, width: side, height: side)
             try image(kind, 600, 600, rect)
             // Arrow to centre field, clear of the marker's white border.
-            pdf.move(to: CGPoint(x: 306, y: 778)); pdf.addLine(to: CGPoint(x: 276, y: 732)); pdf.addLine(to: CGPoint(x: 336, y: 732))
+            pdf.move(to: CGPoint(x: 306, y: 756)); pdf.addLine(to: CGPoint(x: 276, y: 710)); pdf.addLine(to: CGPoint(x: 336, y: 710))
             pdf.closePath(); pdf.fillPath()
-            text("CENTER FIELD", 14, 350, 744)
-            text(note, 14, 60, 744)
+            text("CENTER FIELD", 14, 350, 722)
+            text(note, 14, 60, 722)
             // Centre ticks, for measuring between sheets.
             for dx in [-1.0, 1.0] {
                 pdf.move(to: CGPoint(x: 306 + dx * (side / 2 + 16), y: 396)); pdf.addLine(to: CGPoint(x: 306 + dx * (side / 2 + 32), y: 396))

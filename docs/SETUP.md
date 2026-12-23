@@ -19,7 +19,7 @@ It needs both PASS lines: at least 95 frames per second, and a 1 ms exposure tha
 
 ## 2. Print the targets
 
-In HitLab: **Cameras > Print targets**. Print at 100%, then check that the 100 mm line really is 100 mm. Glue the checkerboard to something flat, such as foam board.
+Print [HitLab-targets.pdf](HitLab-targets.pdf) (US Letter), or use **Cameras > Print targets** in HitLab. Print at 100%, then check that the 100 mm line really is 100 mm. Glue the checkerboard to something flat, such as foam board.
 
 ## 3. Place the camera
 

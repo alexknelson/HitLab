@@ -27,3 +27,11 @@ Needs the Xcode command line tools and `brew install opencv`. The app links to H
 - `Sources/Capture`: cameras, clips, printable targets
 - `Sources/HitLabApp`: the Mac app and SQLite history
 - `web`: the field and all screens; open through any local web server for demo swings
+
+## License
+
+Copyright (C) 2026 alexknelson
+
+HitLab is free software under the [GNU General Public License version 3](LICENSE). It comes with no warranty.
+
+The bundled [three.js](https://threejs.org) files in `web/vendor` keep their own [MIT license](web/vendor/three-LICENSE).
